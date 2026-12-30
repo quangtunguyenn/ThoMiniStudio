@@ -1,0 +1,96 @@
+:root {
+  /* Hồng đậm -> hồng nhạt, lấy từ logo và phông sen của studio */
+  --rose-950: #35121c;
+  --rose-900: #551d2d;
+  --rose-700: #93394c;
+  --rose-600: #ad4a5e;
+  --rose-400: #e0959a;
+  --rose-300: #edb9bb;
+  --rose-200: #f6d5d5;
+  --rose-100: #fce8e7;
+  --rose-50: #fff5f4;
+  --white: #fff;
+  --ink: var(--rose-950);
+  --ink-soft: #74505a;
+  --line: rgb(147 57 76 / 0.22);
+
+  --display: var(--font-viaoda), 'Times New Roman', serif;
+  --body: var(--font-bevn), system-ui, sans-serif;
+
+  --h1: clamp(3rem, 7.2vw, 7rem);
+  --h2: clamp(2.125rem, 4.4vw, 4.125rem);
+  --h3: clamp(1.5rem, 2vw, 1.875rem);
+  --gutter: clamp(1.25rem, 4.8vw, 4.75rem);
+  --section: clamp(5rem, 10vw, 9.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header: 5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { overflow-anchor: none; /* rewindPin tự bù vị trí cuộn */ -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--rose-50);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { list-style: none; padding: 0; }
+h1, h2, h3 { font-family: var(--display); font-variant-ligatures: none; font-weight: 400; line-height: 1.16; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1.08; }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); line-height: 1.25; }
+p { text-wrap: pretty; }
+::selection { background: var(--rose-700); color: #fff; }
+:focus-visible { outline: 2px solid var(--rose-700); outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; }
+
+.wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
+.lead { font-size: clamp(1.0625rem, 1.2vw, 1.1875rem); color: var(--ink-soft); max-width: 36em; }
+.on-dark { color: #fff; }
+.on-dark .lead { color: rgb(255 255 255 / 0.86); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: #fff; padding: 0.6rem 1.2rem; border-radius: 99px; }
+.skip:focus { top: 1rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: 3.25rem; padding: 0.75rem 1.9rem;
+  border-radius: 99px; border: 1px solid transparent;
+  font-weight: 500; font-size: 0.9875rem; line-height: 1.2; white-space: nowrap;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn-deep { background: var(--rose-700); color: #fff; }
+.btn-deep:hover { background: var(--rose-900); }
+.btn-light { background: #fff; color: var(--rose-700); }
+.btn-light:hover { background: var(--rose-200); color: var(--rose-900); }
+.btn-ghost { border-color: currentColor; }
+.btn-ghost:hover { background: var(--rose-700); border-color: var(--rose-700); color: #fff; }
+.on-dark .btn-ghost:hover { background: #fff; border-color: #fff; color: var(--rose-700); }
+
+.link { display: inline-flex; align-items: center; gap: 0.5em; font-weight: 500; padding-block: 0.4rem;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.3rem) / 100% 1px no-repeat; transition: background-size 0.5s var(--ease); }
+.link:hover { background-size: 0 1px; background-position: 100% calc(100% - 0.3rem); }
+
+/* Tiêu đề tách dòng: chừa chỗ cho dấu tiếng Việt để không bị cắt */
+.ln-mask { padding-block: 0.2em 0.14em; margin-block: -0.2em -0.14em; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(1.75rem); } }
+.rise { animation: rise 1.1s var(--ease) backwards; animation-delay: var(--d, 0s); }
+/* Đầu trang con: chữ đọc được ngay, chỉ trượt nhẹ vào chỗ */
+@keyframes slide { from { transform: translateY(1.75rem); } }
+.slide { animation: slide 1.1s var(--ease) backwards; }

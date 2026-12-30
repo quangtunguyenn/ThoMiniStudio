@@ -1,0 +1,13 @@
+.root { overflow-x: clip; }
+.intro { display: grid; grid-template-columns: 1fr minmax(0, 38rem) 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.text { display: grid; justify-items: center; text-align: center; gap: 1.6rem; }
+.leaf { color: var(--rose-400); }
+.frame { position: relative; overflow: clip; aspect-ratio: 3 / 4; }
+.left { margin-top: 9rem; }
+.right { margin-bottom: 9rem; }
+.right .frame { aspect-ratio: 4 / 5; border-radius: 99rem 99rem 0 0; }
+@media (max-width: 899px) {
+  .intro { grid-template-columns: 1fr 1fr; align-items: end; row-gap: 5rem; }
+  .text { grid-column: 1 / -1; grid-row: 1; }
+  .left { margin-top: 0; } .right { margin: 0 0 2.5rem; }
+}

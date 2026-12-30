@@ -1,0 +1,28 @@
+/* --w: bề rộng một ảnh ở giữa phòng; --r: bán kính phòng (đủ cho 19 ảnh); --d: lùi tâm phòng ra sau người xem để tường cong rõ hơn */
+.root { --w: 19vw; --r: calc(var(--w) * 3.02); --d: 7vw; margin-top: clamp(2.5rem, 4vw, 4rem); }
+.stage { position: relative; height: calc(var(--w) * 2.12); perspective: calc(var(--r) - var(--d)); overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; }
+.stage a { cursor: inherit; }
+.stage[data-press] { cursor: grabbing; }
+/* Vòng tròn có hai mũi tên bao quanh bàn tay; nắm xuống thì thu lại */
+.hand { position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.hand i { position: absolute; width: 5.5rem; height: 5.5rem; margin: -2.75rem; padding-inline: 0.5rem; display: flex; justify-content: space-between; align-items: center; border-radius: 50%; color: #fff; font-size: 1.125rem; background: rgb(147 57 76 / 0.5); border: 1.5px solid rgb(255 255 255 / 0.9); transition: scale 0.45s var(--ease), background-color 0.35s, padding 0.45s var(--ease); }
+.hand svg:first-child { rotate: 180deg; }
+.stage[data-near] .hand { opacity: 1; }
+.stage[data-press] .hand i { scale: 0.78; background: rgb(147 57 76 / 0.88); padding-inline: 0.2rem; }
+.panel a { transition: scale 0.6s var(--ease); }
+.stage[data-press] .panel a { scale: 0.965; }
+.ring { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: translateZ(var(--r)) rotateY(calc(var(--a, 0deg) * -1)); will-change: transform; }
+.panel { position: absolute; width: calc(var(--w) - 0.6vw); height: calc(var(--w) * 1.5); margin: calc(var(--w) * -0.75) 0 0 calc(var(--w) * -0.5 + 0.3vw); transform: rotateY(calc(var(--i) * -1)) translateZ(calc(var(--r) * -1)); backface-visibility: hidden; }
+.panel a { position: relative; display: block; height: 100%; overflow: clip; }
+.panel img { transition: scale 1.2s var(--ease); -webkit-user-drag: none; }
+.name { position: absolute; inset: auto 0 0; padding: 4rem 1.1rem 0.9rem; color: #fff; font-family: var(--display); font-size: clamp(1.25rem, 1.7vw, 2rem); line-height: 1.3; background: linear-gradient(transparent, rgb(53 18 28 / 0.62)); opacity: 0; transition: opacity 0.45s; }
+.panel a:focus-visible { outline: 3px solid var(--rose-700); outline-offset: -3px; }
+.panel a:focus-visible .name { opacity: 1; }
+@media (hover: hover) { .panel a:hover img { scale: 1.05; } .panel a:hover .name { opacity: 1; } }
+.bar { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 1.25rem; color: var(--rose-700); }
+.bar button { flex: none; width: 3rem; height: 3rem; display: grid; place-content: center; font-size: 1.35rem; border-radius: 50%; border: 1px solid var(--rose-300); transition: background-color 0.35s, color 0.35s, border-color 0.35s; }
+.bar button:hover { background: var(--rose-700); border-color: var(--rose-700); color: #fff; }
+.bar button:first-child svg { rotate: 180deg; }
+.now { width: min(19rem, 60vw); text-align: center; font-family: var(--display); font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.35; animation: now 0.6s var(--ease); }
+@keyframes now { from { opacity: 0; transform: translateY(0.6rem); } }
+@media (max-width: 899px) { .root { --w: 46vw; --d: 88vw; } .stage { height: calc(var(--w) * 1.95); } .panel { width: calc(var(--w) - 1.6vw); margin-left: calc(var(--w) * -0.5 + 0.8vw); } .name { display: none; } }

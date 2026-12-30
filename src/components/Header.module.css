@@ -1,0 +1,35 @@
+.root { position: fixed; inset: 0 0 auto; z-index: 60; transition: background-color 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.solid { background: var(--rose-50); box-shadow: 0 1px 0 var(--line); }
+.bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: 90rem; margin-inline: auto; padding: 0.9rem var(--gutter); transition: padding 0.5s var(--ease); }
+.solid .bar { padding-block: 0.5rem; }
+.logo { flex: none; width: clamp(6.75rem, 9vw, 8.5rem); transition: width 0.5s var(--ease); }
+.solid .logo { width: 6.5rem; }
+.logo img[hidden] { display: none; }
+.nav { display: none; gap: clamp(1.25rem, 2.4vw, 2.5rem); }
+.navLink { position: relative; font-size: 0.9375rem; font-weight: 500; padding-block: 0.5rem; }
+.navLink::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.25rem; height: 1px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale 0.45s var(--ease); }
+.navLink:hover::after, .navLink[aria-current]::after { scale: 1 1; }
+.end { display: flex; align-items: center; gap: 1.25rem; }
+.phone { display: none; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; }
+.cta { min-height: 2.75rem; padding: 0.5rem 1.5rem; }
+.burger { width: 2.75rem; height: 2.75rem; display: grid; place-content: center; gap: 0.45rem; }
+.burger span { width: 1.625rem; height: 1.5px; background: currentColor; transition: transform 0.45s var(--ease); }
+.burger[aria-expanded='true'] span:first-child { transform: translateY(0.27rem) rotate(45deg); }
+.burger[aria-expanded='true'] span:last-child { transform: translateY(-0.27rem) rotate(-45deg); }
+.sheet { position: fixed; inset: 0; z-index: 1; background: var(--rose-700); color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 5rem var(--gutter) max(1.5rem, env(safe-area-inset-bottom)); overflow-y: auto; clip-path: circle(0% at calc(100% - 3rem) 2.5rem); visibility: hidden; transition: clip-path 0.7s var(--ease), visibility 0s 0.7s; }
+.sheet[data-open='true'] { clip-path: circle(150% at calc(100% - 3rem) 2.5rem); visibility: visible; transition: clip-path 0.9s var(--ease); }
+/* Năm mục chia đều phần còn lại của màn hình; tên bên trái, ghi chú bên phải */
+.sheet nav { flex: 1 0 auto; display: flex; flex-direction: column; }
+.sheet nav a { flex: 1 0 3.25rem; max-height: 6.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid rgb(255 255 255 / 0.22); font-family: var(--display); font-size: clamp(1.875rem, 4.8svh, 2.625rem); line-height: 1.2; white-space: nowrap; }
+.sheet nav a[aria-current] { border-color: #fff; }
+.sheet nav small { font-family: var(--body); font-size: 0.875rem; color: rgb(255 255 255 / 0.82); }
+.sheetFoot { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.25rem 0.75rem; }
+.sheetFoot :global(.btn) { padding-inline: 0.5rem; }
+.where { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.25rem; }
+.where p { flex: 1; font-size: 0.8125rem; line-height: 1.6; }
+.where a { padding: 0.125rem; }
+.where svg { width: 2.5rem; height: 2.5rem; }
+/* Menu đã có nút đặt lịch riêng nên ẩn nút trên thanh đầu trang */
+.root[data-menu='true'] .cta { visibility: hidden; }
+@media (min-width: 1024px) { .nav { display: flex; } .phone { display: block; } .burger, .sheet { display: none; } }
+@media (max-width: 380px) { .cta { padding-inline: 1.1rem; } .end { gap: 0.5rem; } }

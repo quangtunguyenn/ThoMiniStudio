@@ -1,0 +1,36 @@
+.root { position: relative; height: 100svh; min-height: 41rem; max-height: 68rem; overflow: clip; background: linear-gradient(100deg, #8a3346 0%, #a04759 42%, #b5656c 75%); }
+/* --S: chiều cao cả tấm ảnh, --up: phần đỉnh ảnh bị đẩy khỏi khung. Tăng --up thì mẹ cao lên. */
+.root { --S: calc(clamp(41rem, 100svh, 68rem) * 1.227); --up: 0.094; }
+.frame { position: absolute; left: 46.5%; top: calc(var(--S) * var(--up) * -1); height: var(--S); aspect-ratio: 3253 / 1600; translate: -50% 0; }
+.photo { overflow: clip; position: absolute; inset: 0 0 0 auto; width: 62vw; mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.35) 12%, #000 34%); }
+.lotus { position: absolute; width: 150vw; max-width: none; left: calc(38vw + 62vw * 0.465); top: 6%; translate: -50% -50%; overflow: visible; }
+.lotus path { fill: rgb(255 214 214 / 0.045); stroke: rgb(255 226 224 / 0.42); stroke-width: 1.6; stroke-dasharray: 1; animation: draw 2.6s var(--ease) backwards; }
+.lotus .vein { fill: none; stroke: rgb(255 226 224 / 0.2); stroke-width: 1.2; }
+.r1 path { animation-delay: 0.1s; } .r2 path { animation-delay: 0.35s; } .r3 path { animation-delay: 0.6s; }
+@keyframes draw { from { stroke-dashoffset: 1; fill-opacity: 0; } to { stroke-dashoffset: 0; } }
+.inner { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.5rem, 5vh, 3.5rem); padding-bottom: clamp(1.5rem, 4vh, 2.75rem); }
+.copy { max-width: 37rem; }
+.copy h1 { margin-bottom: 1.4rem; white-space: nowrap; }
+.line { display: block; overflow: clip; padding-block: 0.16em 0.12em; margin-block: -0.16em -0.12em; }
+.line > span { display: block; animation: up 1.2s var(--ease) backwards; animation-delay: var(--d, 0s); }
+@keyframes up { from { transform: translateY(120%); } }
+.copy :global(.lead) { max-width: 31em; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; border-top: 1px solid rgb(255 255 255 / 0.35); padding-top: 1.1rem; padding-right: 4rem; font-size: 0.9375rem; line-height: 1.45; text-shadow: 0 0 18px rgb(85 29 45 / 0.75); }
+.root::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, rgb(100 32 48 / 0.82)); }
+.root::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgb(85 29 45 / 0.6), transparent); pointer-events: none; }
+.inner { z-index: 1; }
+.facts strong { display: flex; align-items: center; gap: 0.3em; font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.25; }
+.facts svg { font-size: 0.65em; }
+@media (max-width: 899px) {
+  .root { height: auto; min-height: 100svh; max-height: none; display: flex; flex-direction: column; background: linear-gradient(#b5656c, #8a3346 70%); }
+  .root { --S: min(150vw, 78svh); --up: 0.08; }
+  .frame { left: 50%; }
+  .photo { inset: 0 0 auto; width: 100%; height: min(142vw, 74svh); mask-image: linear-gradient(#000 48%, transparent 98%); }
+  .lotus { width: 330vw; left: 47%; top: 6.5rem; }
+  .root::after { display: none; }
+  .inner { height: auto; margin-top: auto; padding-top: min(98vw, 50svh); padding-bottom: 2.75rem; }
+  .copy h1 { margin-bottom: 0.9rem; }
+  .facts { grid-template-columns: auto auto; justify-content: start; gap: 0.9rem 1.5rem; padding-right: 3rem; font-size: 0.875rem; white-space: nowrap; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .photo { height: 70svh; mask-image: linear-gradient(#000 66%, transparent 98%); } .facts { grid-template-columns: repeat(4, auto); justify-content: space-between; } }

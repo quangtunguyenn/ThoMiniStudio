@@ -1,0 +1,22 @@
+.root { position: relative; background: var(--rose-700); padding-bottom: var(--section); }
+.bowl { background: #fff; color: var(--ink); border-radius: 0 0 50% 50% / 0 0 100% 100%; padding: clamp(5rem, 8.5vw, 8rem) var(--gutter) clamp(13rem, 21vw, 21rem); margin-inline: -4vw; }
+.head { max-width: 46rem; margin-inline: auto; text-align: center; display: grid; gap: 1.25rem; justify-items: center; }
+.head p { color: var(--ink-soft); max-width: 34em; }
+.root { overflow-x: clip; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3.5vw, 3.5rem); margin-top: calc(-1 * clamp(9rem, 15vw, 15rem)); max-width: 80rem; }
+.card:nth-child(2) { margin-top: clamp(2rem, 5vw, 5rem); }
+.card a { display: flex; flex-direction: column; height: 100%; background: var(--rose-50); color: var(--ink); border-radius: 99rem 99rem 0 0; overflow: clip; }
+.arch { position: relative; aspect-ratio: 4 / 5; overflow: clip; }
+.arch img { transition: transform 1.2s var(--ease); }
+.card a:hover .arch img { transform: scale(1.05); }
+.body { padding: 1.75rem clamp(1.25rem, 2vw, 2rem) 1.5rem; display: grid; gap: 0.6rem; text-align: center; flex: 1; align-content: start; }
+.body h3 { color: var(--rose-700); }
+.body p { color: var(--ink-soft); }
+.more { background: var(--rose-200); text-align: center; font-weight: 500; padding: 0.9rem; transition: background-color 0.4s; }
+.card a:hover .more { background: var(--rose-300); }
+@media (max-width: 699px) {
+  .cards { grid-template-columns: 1fr; max-width: 28rem; margin-top: -10rem; }
+  .card:nth-child(2) { margin-top: 0; }
+  .bowl { margin-inline: -20vw; padding-inline: calc(20vw + var(--gutter)); }
+  .arch { aspect-ratio: 1; }
+}

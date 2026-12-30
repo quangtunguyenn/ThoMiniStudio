@@ -1,0 +1,8 @@
+.root { background: var(--rose-100); }
+.inner { display: grid; gap: 3.5rem; }
+.side { display: grid; gap: 1.5rem; align-content: start; }
+.pic { position: relative; aspect-ratio: 1; overflow: clip; border-radius: 99rem 99rem 0 0; }
+.side dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+.side dt { color: var(--ink-soft); }
+.side dd { margin: 0; font-weight: 500; text-align: right; }
+@media (min-width: 1000px) { .inner { grid-template-columns: 1.6fr 1fr; gap: clamp(3rem, 6vw, 6.5rem); } }

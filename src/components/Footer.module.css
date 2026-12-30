@@ -1,0 +1,17 @@
+.root { background: var(--rose-900); }
+.top { display: grid; gap: 2.5rem; padding-block: clamp(4rem, 7vw, 6.5rem) clamp(3rem, 5vw, 4.5rem); }
+.visit { display: grid; gap: 1.75rem; justify-items: start; align-content: center; }
+.visit dl { display: grid; gap: 1rem; }
+.visit dt { font-size: 0.875rem; color: var(--rose-300); }
+.visit dd { margin: 0; font-size: 1.0625rem; }
+.map { width: 100%; height: clamp(18rem, 32vw, 27rem); border: 0; background: var(--rose-700); }
+.bottom { display: grid; gap: 1.5rem; padding-block: 2rem 2.5rem; font-size: 0.9375rem; padding-right: calc(var(--gutter) + 3rem); }
+.logo { width: 9rem; }
+.bottom nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
+.bottom nav a { padding-block: 0.25rem; }
+.bottom nav a:hover { color: var(--rose-300); }
+.bottom p { color: var(--rose-300); font-size: 0.875rem; }
+@media (min-width: 900px) {
+  .top { grid-template-columns: 1fr 1.25fr; gap: 5rem; }
+  .bottom { grid-template-columns: auto 1fr auto; align-items: center; gap: 3rem; }
+}

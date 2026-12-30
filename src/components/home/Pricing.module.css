@@ -1,0 +1,24 @@
+.head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.grid { display: grid; gap: 1.25rem; }
+.pic { position: relative; overflow: clip; min-height: 24rem; border-radius: 99rem 99rem 0 0; }
+.pack { display: flex; flex-direction: column; gap: 1rem; background: #fff; padding: clamp(1.75rem, 3vw, 3rem); }
+.pack h3 { font-size: clamp(1.75rem, 2.4vw, 2.25rem); }
+.price { font-family: var(--display); font-size: clamp(2.5rem, 4vw, 3.75rem); line-height: 1.1; color: var(--rose-700); white-space: nowrap; }
+.note { color: var(--ink-soft); }
+.pack ul { flex: 1; margin-block: 0.75rem 1.25rem; }
+.pack li { padding-block: 0.7rem; border-top: 1px solid var(--line); }
+.pack :global(.btn) { width: 100%; }
+.deep { background: var(--rose-700); }
+.deep .price { color: #fff; }
+.deep .note { color: rgb(255 255 255 / 0.86); }
+.deep li { border-color: rgb(255 255 255 / 0.28); }
+.extras { display: grid; margin-top: 2rem; }
+.extras div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.85rem; border-bottom: 1px solid var(--line); }
+.extras dt { color: var(--ink-soft); }
+.extras dd { margin: 0; font-weight: 500; color: var(--rose-700); white-space: nowrap; }
+@media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } .pic { grid-column: 1 / -1; } }
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: 0.85fr 1fr 1fr; } .pic { grid-column: auto; }
+  .head { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 4rem; }
+  .extras { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+}

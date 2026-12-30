@@ -1,0 +1,5 @@
+.root { background: var(--rose-100); display: grid; }
+.pic { position: relative; min-height: 22rem; overflow: clip; }
+.form { display: grid; gap: 1.25rem; align-content: center; padding: clamp(3.5rem, 7vw, 7rem) var(--gutter) clamp(5rem, 7vw, 7rem); }
+.form > :last-child { margin-top: 1rem; }
+@media (min-width: 1000px) { .root { grid-template-columns: 0.75fr 1fr; } /* Ảnh bám theo khi điền form, nên chọn concept nào là thấy ngay concept đó */ .pic { position: sticky; top: 0; height: 100svh; align-self: start; } .form { padding-right: max(var(--gutter), 6.5rem); padding-left: clamp(3rem, 6vw, 7rem); } }

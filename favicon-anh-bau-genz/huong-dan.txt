@@ -1,0 +1,12 @@
+Chép các file vào thư mục gốc của website, rồi dán đoạn này vào trong thẻ <head>:
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+WordPress, Wix, Haravan, Sapo...: chỉ cần tải lên icon-512.png ở mục Favicon / Biểu tượng trang.
+icon-512-mau-goc.png: chữ B hồng trên nền hồng nhạt như logo gốc; mờ hơn trên tab.
+icon-512-logo-day-du.png: toàn bộ logo, dùng làm ảnh đại diện; không đọc được ở cỡ tab.
+favicon.svg: file vector để phóng to hoặc chỉnh sửa.

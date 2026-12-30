@@ -1,0 +1,14 @@
+.list { background: #fff; padding-block: var(--section); display: grid; gap: var(--section); overflow-x: clip; }
+.row { display: grid; gap: 3rem; align-items: center; scroll-margin-top: var(--header); }
+.pics { position: relative; padding: 0 22% 3.5rem 0; }
+.a { position: relative; aspect-ratio: 4 / 5; overflow: clip; border-radius: 99rem 99rem 0 0; }
+.b { position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 4 / 5; overflow: clip; border: 0.6rem solid #fff; }
+.text { display: grid; gap: 1.5rem; justify-items: start; }
+.text ul { width: 100%; max-width: 32rem; border-top: 1px solid var(--line); }
+.text li { padding-block: 0.85rem; border-bottom: 1px solid var(--line); font-weight: 500; }
+.price { background: var(--rose-100); }
+@media (min-width: 900px) {
+  .row { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 8rem); }
+  .row:nth-child(even) .pics { order: 2; padding: 0 0 3.5rem 22%; }
+  .row:nth-child(even) .b { right: auto; left: 0; }
+}

@@ -1,0 +1,16 @@
+.root { background: #fff; overflow-x: clip; }
+.inner { display: grid; gap: 4rem; align-items: center; }
+.stack { position: relative; display: flex; align-items: center; padding-block: 1rem; }
+.card { position: relative; z-index: 1; width: min(66%, 26rem); aspect-ratio: 0.52; max-height: 46rem; overflow: clip; rotate: -2deg; box-shadow: 0 30px 60px -20px rgb(53 18 28 / 0.45); }
+.card::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(53 18 28 / 0.72)); }
+.mono { position: absolute; z-index: 1; inset: auto 0 8%; display: grid; justify-items: center; font-family: var(--display); color: #fff; }
+.mono span { font-size: clamp(7rem, 13vw, 12rem); line-height: 0.95; }
+.mono em { font-family: var(--body); font-style: normal; font-size: 0.9375rem; }
+.mono b { font-weight: 400; font-size: clamp(1.5rem, 2.3vw, 2.25rem); line-height: 1.3; }
+.strip { position: absolute; left: min(58%, 23rem); top: 8%; width: min(36%, 13.5rem); padding: 0.75rem; display: grid; gap: 0.6rem; background: #fff; rotate: 7deg; box-shadow: 0 24px 50px -18px rgb(53 18 28 / 0.4); }
+.strip > div { position: relative; aspect-ratio: 0.88; overflow: clip; }
+.text { display: grid; gap: 1.6rem; justify-items: start; }
+.text ul { display: grid; gap: 0; width: 100%; max-width: 34rem; border-top: 1px solid var(--line); }
+.text li { padding-block: 0.9rem; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+.text strong { font-weight: 500; color: var(--rose-700); }
+@media (min-width: 900px) { .inner { grid-template-columns: 1.1fr 1fr; gap: clamp(3rem, 6vw, 7rem); } }

@@ -1,0 +1,8 @@
+.root { position: fixed; right: 0.7rem; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 50; display: grid; gap: 0.875rem; }
+.item { position: relative; display: block; }
+.icon { width: 2.625rem; height: 2.625rem; filter: drop-shadow(0 4px 10px rgb(53 18 28 / 0.28)); transition: transform 0.4s var(--ease); }
+.item:hover .icon { transform: scale(1.1); }
+.tip { position: absolute; right: calc(100% + 0.75rem); top: 50%; translate: 0.5rem -50%; opacity: 0; pointer-events: none; white-space: nowrap; background: var(--rose-950); color: #fff; font-size: 0.8125rem; padding: 0.3rem 0.8rem; border-radius: 99px; transition: opacity 0.25s, translate 0.35s var(--ease); }
+.item:focus-visible .tip { opacity: 1; translate: 0 -50%; }
+@media (hover: hover) { .item:hover .tip { opacity: 1; translate: 0 -50%; } }
+@media (max-width: 640px) { .root { gap: 0.65rem; right: 0.6rem; } .icon { width: 2.25rem; height: 2.25rem; } }

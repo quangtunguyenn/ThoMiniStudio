@@ -1,0 +1,18 @@
+.filters { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 0.25rem var(--gutter) 2.5rem; }
+.filters button { flex: none; min-height: 2.875rem; padding: 0.5rem 1.4rem; border-radius: 99px; border: 1px solid var(--rose-300); background: #fff; font-weight: 500; transition: background-color 0.35s, color 0.35s, border-color 0.35s; }
+.filters button:hover { border-color: var(--rose-700); }
+.filters button[aria-pressed='true'] { background: var(--rose-700); border-color: var(--rose-700); color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.75rem, 3.2vw, 3rem) clamp(0.75rem, 1.8vw, 1.75rem); }
+.card[hidden] { display: none; }
+.card a { display: block; }
+.pic { position: relative; aspect-ratio: 2 / 2.9; overflow: clip; border-radius: 0; transition: border-radius 0.8s var(--ease); }
+.pic img { transition: transform 1.2s var(--ease); }
+.card h2 { font-size: clamp(1.25rem, 1.8vw, 1.75rem); margin-top: 1rem; line-height: 1.25; transition: color 0.3s; }
+.card p { color: var(--ink-soft); font-size: 0.9375rem; }
+@media (hover: hover) {
+  .card a:hover .pic { border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
+  .card a:hover img { transform: scale(1.04); }
+  .card a:hover h2 { color: var(--rose-700); }
+}
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }

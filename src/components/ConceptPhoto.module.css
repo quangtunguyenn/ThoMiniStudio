@@ -1,0 +1,4 @@
+.picked { position: absolute; inset: 0; animation: open 0.9s var(--ease); }
+.picked::after { content: ''; position: absolute; inset: 65% 0 0; background: linear-gradient(transparent, rgb(53 18 28 / 0.6)); }
+.picked p { position: absolute; z-index: 1; inset: auto 1.5rem 1.4rem; text-align: center; color: #fff; font-family: var(--display); font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.25; }
+@keyframes open { from { clip-path: circle(0% at 50% 60%); } to { clip-path: circle(110% at 50% 60%); } }
