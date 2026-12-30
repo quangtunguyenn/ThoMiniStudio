@@ -2,8 +2,9 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '@/lib/gsap';
+import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
 import { reveal } from '@/lib/reveal';
+import { updateTriggers } from '@/lib/shiftPage';
 
 let lenis: Lenis | null = null;
 export const getLenis = () => lenis;
@@ -20,7 +21,7 @@ export function SmoothScroll() {
     if (!window.matchMedia(MOTION_OK).matches) return;
     const instance = new Lenis({ lerp: 0.11, respectReducedMotion: false, anchors: { offset: -72 } });
     lenis = instance;
-    instance.on('scroll', ScrollTrigger.update);
+    instance.on('scroll', updateTriggers);
     const tick = (t: number) => instance.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);

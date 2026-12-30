@@ -1,6 +1,7 @@
 'use client';
 import { getLenis, scrollToY } from '@/components/SmoothScroll';
-import { gsap, ScrollTrigger } from './gsap';
+import { gsap } from './gsap';
+import { shiftPage } from './shiftPage';
 
 /**
  * Ghim một section và chạy hiệu ứng theo cuộn, với hai tốc độ:
@@ -52,7 +53,6 @@ export function rewindPin({ id, root, spacer, full, rewind, render }: Options) {
   let timer = 0;
   let touching = false;
   let direction = 0;
-  let stale = false; // chiều cao trang đã đổi, chờ đứng yên để đo lại các ScrollTrigger khác
 
   const measure = () => {
     const unit = spacer.offsetHeight / (a + b);
@@ -98,15 +98,15 @@ export function rewindPin({ id, root, spacer, full, rewind, render }: Options) {
     let to = now;
     if (y > A + B) to = now + (next.a + next.b - a - b) * unit;
     else if (y > 0) to = now - y + next.a * unit;
-    apply(next);
-    if (Math.abs(to - now) > 0.5) scrollNow(to);
-    stale = true;
+    shiftPage(spacer, () => {
+      apply(next);
+      if (Math.abs(to - now) > 0.5) scrollNow(to);
+    });
   };
   const settle = () => {
     timer = 0;
     if (touching || gliding()) return arm();
     balance();
-    if (stale) { stale = false; ScrollTrigger.refresh(); }
   };
   const arm = () => {
     clearTimeout(timer);
@@ -141,8 +141,11 @@ export function rewindPin({ id, root, spacer, full, rewind, render }: Options) {
       const { y, A, B, unit } = measure();
       const top = window.scrollY - y;
       const pinned = y > -2 && y < A + B + 2; // vị trí cuộn có thể lệch dưới 1px
-      apply({ a: Math.min(p * full, rewind), b: (1 - p) * full, s: p });
-      if (pinned) { scrollNow(top + a * unit); update(1); } else { getLenis()?.resize(); scrollToY(top + a * unit); }
+      shiftPage(spacer, () => {
+        apply({ a: Math.min(p * full, rewind), b: (1 - p) * full, s: p });
+        if (pinned) scrollNow(top + a * unit);
+      });
+      if (pinned) update(1); else { getLenis()?.resize(); scrollToY(top + a * unit); }
       arm();
     },
     kill() {

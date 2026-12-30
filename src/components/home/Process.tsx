@@ -1,6 +1,6 @@
 'use client';
-import { useRef, useState } from 'react';
-import { gsap, MOTION_OK, useGSAPLater } from '@/lib/gsap';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { gsap, MOTION_OK, ScrollTrigger, useGSAPLater } from '@/lib/gsap';
 import { ring } from '@/lib/lotus';
 import { steps } from '@/data/site';
 import { Photo } from '../Photo';
@@ -8,12 +8,43 @@ import s from './Process.module.css';
 
 const halo = ring(16, 420, 300, 84, 11.25);
 
+/**
+ * Nở theo cuộn nhưng chỉ đi tới: phần đã nở giữ nguyên khi cuộn lên, không khép lại trước mắt người đọc.
+ * Chỉ trở về nụ khi cả khối đã ra khỏi mép dưới màn hình.
+ */
+function grow(tl: gsap.core.Timeline, trigger: Element, start: string, end: string) {
+  let reached = 0;
+  tl.pause(0);
+  const follow = (st: ScrollTrigger) => {
+    if (st.progress <= reached) return;
+    reached = st.progress;
+    gsap.to(tl, { progress: reached, duration: 0.35 + (reached - tl.progress()) * 1.1, ease: 'sine.out', overwrite: true });
+  };
+  ScrollTrigger.create({ trigger, start, end, onUpdate: follow, onRefresh: follow });
+  ScrollTrigger.create({ trigger, start: 'top bottom', onLeaveBack: () => { reached = 0; gsap.killTweensOf(tl); tl.progress(0); } });
+}
+
 /** Bốn bước là bốn cánh của một bông hoa, nở dần theo cuộn. Trên điện thoại là bốn chiếc lá trên một thân cây. */
 export function Process() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState<number | null>(null);
+  const flower = useRef<gsap.core.Timeline | null>(null);
+
+  // Chỉ nhận khi chuột thật sự di chuyển: lúc cuộn, trình duyệt cũng báo "chuột vào" dù tay đứng yên, làm các cánh nhấp nháy
+  const hover = (e: PointerEvent<HTMLOListElement>) => {
+    if (e.pointerType !== 'mouse' || !(e.movementX || e.movementY) || (flower.current?.progress() ?? 0) < 0.98) return;
+    const li = (e.target as Element).closest('li');
+    if (li) setActive([...e.currentTarget.children].indexOf(li));
+  };
+  useEffect(() => {
+    if (active === null) return;
+    const clear = () => setActive(null);
+    window.addEventListener('scroll', clear, { once: true, passive: true });
+    return () => window.removeEventListener('scroll', clear);
+  }, [active]);
 
   useGSAPLater(() => {
+    const block = root.current!.querySelector(`.${s.flower}`)!;
     const mm = gsap.matchMedia();
     const bloom = (li: Element, i: number, wide: boolean) => {
       const left = i % 2 === 0;
@@ -24,15 +55,16 @@ export function Process() {
       return tl;
     };
     mm.add(`${MOTION_OK} and (min-width: 1000px)`, () => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: `.${s.flower}`, start: 'top 82%', end: 'top 12%', scrub: 0.6 } });
+      const tl = gsap.timeline();
       gsap.utils.toArray<HTMLElement>(`.${s.step}`).forEach((li, i) => tl.add(bloom(li, i, true), i * 0.42));
       tl.from(`.${s.core}`, { scale: 0, duration: 0.6, ease: 'back.out(1.6)' }, 0);
+      grow(tl, block, 'top 82%', 'top 12%');
+      flower.current = tl;
       gsap.fromTo(`.${s.halo} g`, { rotation: -30 }, { rotation: 30, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: `.${s.flower}`, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
     });
     mm.add(`${MOTION_OK} and (max-width: 999px)`, () => {
-      gsap.from(`.${s.stem}`, { scaleY: 0, transformOrigin: '50% 0', ease: 'none', scrollTrigger: { trigger: `.${s.flower}`, start: 'top 75%', end: 'bottom 75%', scrub: 0.5 } });
-      gsap.utils.toArray<HTMLElement>(`.${s.step}`).forEach((li, i) =>
-        gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 45%', scrub: 0.5 } }).add(bloom(li, i, false)));
+      grow(gsap.timeline().from(`.${s.stem}`, { scaleY: 0, transformOrigin: '50% 0', ease: 'none' }), block, 'top 75%', 'bottom 75%');
+      gsap.utils.toArray<HTMLElement>(`.${s.step}`).forEach((li, i) => grow(bloom(li, i, false), li, 'top 88%', 'top 45%'));
     });
   }, { scope: root });
 
@@ -45,9 +77,9 @@ export function Process() {
       <div className={`wrap ${s.flower}`}>
         <svg className={s.halo} viewBox="-800 -800 1600 1600" aria-hidden="true"><g>{halo.map((p) => <path key={p.outline} d={p.outline} />)}</g></svg>
         <span className={s.stem} aria-hidden="true" />
-        <ol className={s.steps} data-active={active !== null || undefined}>
+        <ol className={s.steps} data-active={active !== null || undefined} onPointerMove={hover} onPointerLeave={() => setActive(null)}>
           {steps.map((st, i) => (
-            <li key={st.title} className={s.step} data-on={active === i || undefined} onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)} onPointerLeave={() => setActive(null)}>
+            <li key={st.title} className={s.step} data-on={active === i || undefined}>
               <div className={s.pic}><div className={s.petal}><div className={s.shape}><Photo id={st.photo} alt={st.alt} sizes="(min-width: 1000px) 27vw, 50vw" focus={st.focus} /></div></div></div>
               <div className={s.text}>
                 <span className={s.num} aria-hidden="true">{i + 1}</span>
