@@ -100,35 +100,18 @@ const add = (key, id, box) =>
 for (const [slug, ids] of Object.entries(concepts)) ids.forEach((id, i) => add(`${slug}/${i + 1}`, id));
 for (const [key, { id, box }] of Object.entries(extras)) add(key, id, box);
 
-// Hero: phông sen nối dài sang hai bên (soi gương rồi làm mờ như phông xa), để thu nhỏ ảnh cho thấy trọn dáng mẹ mà không hở nền.
-// Phông không người: nối màu nền hai bên chỗ mẹ ngồi theo từng hàng, để phần soi gương không lặp lại hình mẹ.
-async function emptyBackdrop(src, mask, w, h) {
-  const W = Math.round(w / 4), H = Math.round(h / 4);
-  const px = await sharp(src).resize(W, H).raw().toBuffer();
-  const person = await sharp(mask).resize(W, H).blur(5).extractChannel(0).raw().toBuffer();
-  for (let y = 0; y < H; y++) {
-    const row = y * W;
-    let first = -1, last = -1;
-    for (let x = 0; x < W; x++) if (person[row + x] > 8) { if (first < 0) first = x; last = x; }
-    if (first < 0) continue;
-    const l = Math.max(0, first - 1), r = Math.min(W - 1, last + 1);
-    for (let x = first; x <= last; x++) for (let c = 0; c < 3; c++) {
-      const t = (x - l) / (r - l);
-      px[(row + x) * 3 + c] = px[(row + l) * 3 + c] * (1 - t) + px[(row + r) * 3 + c] * t;
-    }
-  }
-  return sharp(px, { raw: { width: W, height: H, channels: 3 } }).blur(3).resize(w, h).png().toBuffer();
-}
+// Hero: public/heronew.jpg là ảnh dọc phông xám trơn. Kéo dài màu phông ở mép ảnh lên trên và sang hai bên để phủ kín khung mà không phải cắt vào mẹ.
 jobs.push(async () => {
-  const src = await sharp(byId(60165444)).rotate().toColourspace('srgb').removeAlpha().png().toBuffer();
+  const src = await sharp(path.join(ROOT, 'public/heronew.jpg')).rotate().toColourspace('srgb').removeAlpha().png().toBuffer();
   const { width: w, height: h } = await sharp(src).metadata();
-  const side = 1080;
-  const mask = await sharp(path.join(ROOT, 'scripts/hero-mask.png')).extractChannel(0).toBuffer();
-  const wide = await sharp(await emptyBackdrop(src, mask, w, h)).extend({ left: side, right: side, extendWith: 'mirror' }).png().toBuffer();
-  const feather = Buffer.from(`<svg width="${w}" height="${h}"><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><rect width="100%" height="100%" fill="url(#g)"/></svg>`);
-  const centre = await sharp(src).ensureAlpha().composite([{ input: feather, blend: 'dest-in' }]).png().toBuffer();
-  const scene = await sharp(await sharp(wide).blur(16).png().toBuffer()).composite([{ input: centre, left: side, top: 0 }]).png().toBuffer();
-  await emit('hero/scene', sharp(scene));
+  const top = 160, left = 1130, right = 1255; // hai bên lệch nhau để mẹ nằm đúng giữa tấm ảnh
+  const wide = await sharp(await sharp(src).blur(14).png().toBuffer()).extend({ top, left, right, extendWith: 'copy' }).png().toBuffer();
+  const feather = (dir, stops) => ({ blend: 'dest-in', input: Buffer.from(`<svg width="${w}" height="${h}"><linearGradient id="g" ${dir}>${stops.map(([o, a]) => `<stop offset="${o}" stop-color="#fff" stop-opacity="${a}"/>`).join('')}</linearGradient><rect width="100%" height="100%" fill="url(#g)"/></svg>`) });
+  const centre = await sharp(src).ensureAlpha().composite([
+    feather('', [[0, 0], [0.08, 1], [0.94, 1], [1, 0]]),
+    feather('x2="0" y2="1"', [[0, 0], [0.04, 1]]),
+  ]).png().toBuffer();
+  await emit('hero/scene', sharp(await sharp(wide).composite([{ input: centre, left, top }]).png().toBuffer()));
 });
 
 // 3 luồng song song để không chiếm hết CPU.

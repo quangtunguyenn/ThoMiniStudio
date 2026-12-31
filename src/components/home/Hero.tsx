@@ -42,7 +42,7 @@ export function Hero() {
         </g>
       </svg>
       <div className={s.photo}>
-        <div className={s.frame}><Photo id="hero/scene" alt="Mẹ bầu mặc đầm lụa trắng ngồi trước đoá sen hồng lớn, concept Sen Hồng của Thỏ Mini Studio" sizes="(min-width: 900px) 250vh, 310vw" preload /></div>
+        <div className={s.frame}><Photo id="hero/scene" alt="Mẹ bầu mặc đầm trắng trễ vai, hai tay ôm bụng bầu đính đá lấp lánh, ảnh chụp tại Thỏ Mini Studio" sizes="(min-width: 900px) 177vh, 214vw" preload /></div>
       </div>
       <div className={`wrap ${s.inner}`}>
         <div className={s.copy}>
